@@ -1,0 +1,5 @@
+target/*
+!target/myapp.war
+.git/
+.idea/
+.vscode/

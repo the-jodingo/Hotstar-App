@@ -88,6 +88,8 @@ flowchart TD
 ```text
 Hotstar-App/
 ├── pom.xml                          # Maven build definition
+├── Dockerfile                       # Tomcat 9 image with the WAR
+├── .dockerignore
 ├── README.md
 ├── .gitignore
 └── src/
@@ -159,20 +161,18 @@ cd Hotstar-App
 ### 2. Run the tests
 
 ```bash
-mvn clean test-compile org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test
+mvn clean test
 ```
 
 Expected result: `Tests run: 2, Failures: 0, Errors: 0`.
 
-The test runner version is set explicitly because the project uses JUnit 3.8.1, which newer runners reject. See [Troubleshooting](#troubleshooting).
-
 ### 3. Package
 
 ```bash
-mvn clean package -DskipTests
+mvn clean package
 ```
 
-The output is `target/myapp.war`. `-DskipTests` is used for the reason above, so run step 2 first.
+This runs the tests again and writes `target/myapp.war` (about 9 MB, almost all of it images and videos).
 
 ### 4. Code analysis (optional)
 
@@ -225,7 +225,7 @@ For anything beyond a demo, remove the sample apps in `/opt/tomcat/webapps/` and
 
 ### Option 3: Docker
 
-The repository does not include a Dockerfile. Create one named `Dockerfile` in the project root:
+The repository includes a `Dockerfile` that copies the built WAR into the official Tomcat 9 image:
 
 ```dockerfile
 FROM tomcat:9.0-jdk17-temurin
@@ -233,10 +233,10 @@ COPY target/myapp.war /usr/local/tomcat/webapps/myapp.war
 EXPOSE 8080
 ```
 
-Then build and run:
+Build the WAR first, then the image, and run it:
 
 ```bash
-mvn clean package -DskipTests
+mvn clean package
 docker build -t hotstar-app .
 docker run -d --name hotstar-app -p 8080:8080 hotstar-app
 ```
@@ -251,13 +251,7 @@ docker rm -f hotstar-app
 
 | Problem | Cause and fix |
 |---|---|
-| `The used JUnit Version 3.8.1 is not supported anymore` | Recent Maven uses a test runner that dropped JUnit 3. Use the commands in [Build](#build), or upgrade the `junit` version in `pom.xml` to `4.13.2`. |
 | `source value 8 is obsolete` warnings | The project targets Java 8. The warnings do not stop the build on JDK 27. |
-| `certificate_expired` warning for `maven.java.net` | Maven tries an old repository listed by a dependency. The build still succeeds. |
 | `404` at `http://localhost:8080/` | The app is served under `/myapp/`. |
 | Port `8080` already in use | Stop the other process, or change the connector port in Tomcat's `conf/server.xml`. |
 | Videos do not play on first hover | Some browsers block unmuted autoplay until you click once on the page. |
-
-### Known limitation
-
-`pom.xml` declares `bedrock-runtime-maven` as a normal dependency, although the application code does not use it. It adds many unused libraries to the WAR (about 17 MB in total). Removing it is a sensible cleanup.

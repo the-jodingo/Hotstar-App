@@ -6,6 +6,7 @@ A Disney+ Hotstar style landing page, packaged as a Java web application (WAR) w
 
 ## Contents
 
+- [Screenshots](#screenshots)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Architecture and flow](#architecture-and-flow)
@@ -14,6 +15,18 @@ A Disney+ Hotstar style landing page, packaged as a Java web application (WAR) w
 - [Build](#build)
 - [Deploy](#deploy)
 - [Troubleshooting](#troubleshooting)
+
+## Screenshots
+
+The app running on Tomcat:
+
+![Hotstar app running](screenshots/14-hotstar-app-running.png)
+
+Jenkins build of the app:
+
+![Jenkins build success](screenshots/13-jenkins-build-success.png)
+
+See [screenshots/](screenshots/README.md) for every step of the setup, from the EC2 instances to the deployment.
 
 ## Features
 

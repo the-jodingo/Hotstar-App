@@ -4,6 +4,8 @@ A Disney+ Hotstar style landing page, packaged as a Java web application (WAR) w
 
 > **Disclaimer:** This is an educational clone. It is not affiliated with or endorsed by Disney, Hotstar, Marvel, Pixar, Lucasfilm or National Geographic. All logos, posters and video clips belong to their respective owners.
 
+![Animated architecture diagram: Hotstar App: Maven WAR on Tomcat](docs/images/architecture.svg)
+
 ## Contents
 
 - [Screenshots](#screenshots)

@@ -4,8 +4,6 @@ A Disney+ Hotstar style landing page, packaged as a Java web application (WAR) w
 
 > **Disclaimer:** This is an educational clone. It is not affiliated with or endorsed by Disney, Hotstar, Marvel, Pixar, Lucasfilm or National Geographic. All logos, posters and video clips belong to their respective owners.
 
-![Animated architecture diagram: Hotstar App: Maven WAR on Tomcat](docs/images/architecture.svg)
-
 ## Contents
 
 - [Screenshots](#screenshots)
@@ -50,53 +48,7 @@ This is a front-end demo. Search, login, subscribe and watchlist buttons are vis
 
 ## Architecture and flow
 
-### Request flow
-
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant T as Tomcat
-    participant W as myapp.war
-    B->>T: GET /myapp/
-    T->>W: Load index.jsp
-    W-->>T: Rendered HTML
-    T-->>B: HTML page
-    B->>T: GET CSS, JS, images, videos
-    T-->>B: Static files from assets/
-    Note over B: data.js supplies the slides,<br/>main.js runs the carousel,<br/>hover videos and scroll buttons
-```
-
-### Build and deployment flow
-
-```mermaid
-flowchart LR
-    A["Source code"] --> B["Compile"]
-    B --> C["Unit tests"]
-    C --> D["Package: target/myapp.war"]
-    D --> E{"Deploy to"}
-    E --> F["Local Tomcat"]
-    E --> G["Linux server"]
-    E --> H["Docker container"]
-    F --> I["http://host:8080/myapp/"]
-    G --> I
-    H --> I
-    C -. optional .-> S["SonarQube analysis"]
-```
-
-### Front-end components
-
-```mermaid
-flowchart TD
-    JSP["index.jsp"] --> CSS["assets/css/style.css"]
-    JSP --> DATA["assets/js/data.js<br/>slide list"]
-    JSP --> MAIN["assets/js/main.js<br/>behaviour"]
-    JSP --> IMG["assets/img/<br/>posters and logos"]
-    JSP --> VID["assets/video/<br/>brand clips"]
-    DATA --> MAIN
-    MAIN --> CAR["Carousel"]
-    MAIN --> HOV["Play video on hover"]
-    MAIN --> SCR["Row scroll buttons"]
-```
+![Animated architecture diagram: Hotstar App: Maven WAR on Tomcat](docs/images/architecture.svg)
 
 ## Project structure
 

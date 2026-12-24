@@ -9,3 +9,6 @@ COPY target/myapp.war /usr/local/tomcat/webapps/myapp.war
 
 USER 10001
 EXPOSE 8080
+
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
+  CMD ["curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/myapp/"]
